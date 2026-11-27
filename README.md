@@ -152,7 +152,7 @@ python pipeline/run_track.py --track ppi_c19i_hypomg --information-set pre_index
 **Descriptive tables:**
 
 ```bash
-python pipeline/descriptive_tables.py --track ppi_c19i_hypomg --min-cell 20 \
+python pipeline/descriptive_tables.py --track ppi_c19i_hypomg --min-cell 21 \
     --cohort aou_cohorts_v2/ppi_c19i_hypomg__pre_index/cohort_model_input.csv \
     --out-dir runs/ppi_c19i_hypomg/descriptive
 ```
@@ -172,8 +172,10 @@ no results.
   requirements.
 - `tau_point.csv` and `bootstrap/rep_*.csv` inside a run directory hold one row per patient.
   They stay inside the data enclave. Only aggregate tables leave it.
-- All of Us counts below 20 are suppressed in exported tables (`--min-cell 20`), as the
-  program's dissemination policy requires.
+- The All of Us dissemination policy forbids publishing participant counts of 1 to 20, or
+  values from which such a count can be derived. `descriptive_tables.py --min-cell N` blanks
+  every count from 1 to N − 1 together with its percentage, so `--min-cell 21` meets the rule.
+  Totals and complementary cells still need a check before release.
 
 ## Relation to the analysis history
 

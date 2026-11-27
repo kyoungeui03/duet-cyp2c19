@@ -16,12 +16,13 @@ Tables 1, 2, 4 and 6 need the columns the cohort SQL emits from this branch
 current builder; an older extract is reported as unavailable rather than guessed at.
 
 EGRESS: aggregates only, no person_id. `--min-cell N` blanks any count below N
-(Controlled-Tier Rule-of-20: --min-cell 20). Percentages are suppressed with their count.
+(the All of Us policy forbids counts of 1 to 20, so use --min-cell 21). Percentages are
+suppressed with their count.
 
 USAGE
   python pipeline/descriptive_tables.py --track ppi_c19i_hypomg \
       --cohort aou_cohorts_v2/ppi_c19i_hypomg/cohort_model_input.csv \
-      --out-dir runs/ppi_c19i_hypomg/descriptive --min-cell 20
+      --out-dir runs/ppi_c19i_hypomg/descriptive --min-cell 21
 """
 from __future__ import annotations
 
