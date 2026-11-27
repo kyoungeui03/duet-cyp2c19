@@ -1,0 +1,641 @@
+[
+  {
+    "track": "amitrip_ppi_conduction",
+    "builder_key": "amitrip_ppi_c19",
+    "label": "tertiary-amine TCAs + CYP2C19 inhibitor -> anticholinergic / CNS / falls",
+    "gene": "cyp2c19",
+    "at_risk_col": "cyp2c19_lof",
+    "ade_family": "anticholinergic",
+    "ade_regex": "(^|[^a-z])fall([^a-z]|$)|falls|falling|fracture|syncope|orthostatic hypotension|delirium|altered mental|acute confusion|urinary retention|paralytic ileus|angle.closure glaucoma",
+    "substrate": [
+      "amitriptyline",
+      "clomipramine",
+      "doxepin",
+      "imipramine",
+      "trimipramine"
+    ],
+    "perpetrators": [
+      "fluconazole",
+      "fluvoxamine",
+      "ticlopidine",
+      "cenobamate",
+      "felbamate",
+      "voriconazole",
+      "omeprazole",
+      "pirtobrutinib"
+    ],
+    "perpetrator_washout_days": {
+      "fluconazole": 6,
+      "fluvoxamine": 4,
+      "ticlopidine": 25,
+      "cenobamate": null,
+      "felbamate": 5,
+      "voriconazole": 2,
+      "omeprazole": 1,
+      "pirtobrutinib": null
+    },
+    "substrate_washout_days": {
+      "amitriptyline": 8,
+      "clomipramine": null,
+      "doxepin": null,
+      "imipramine": null,
+      "trimipramine": null
+    },
+    "horizon_days": 90,
+    "h_cap_days": 135,
+    "new_user_lookback_days": 180,
+    "x_cols": [
+      "age",
+      "sex",
+      "race_white",
+      "ckd",
+      "liver_disease",
+      "fungal_infection_dx",
+      "alcohol_use_disorder",
+      "visit_inpatient",
+      "visit_emergency",
+      "prior_med_count_log",
+      "prior_visit_count_log",
+      "cyp2c19_activity",
+      "anticholinergic_concurrent",
+      "opioid_concurrent",
+      "benzodiazepine_concurrent",
+      "dementia",
+      "depression_dx",
+      "gerd_dx",
+      "cyp2d6_inhibitor_concurrent",
+      "egfr_baseline",
+      "egfr_baseline_measured"
+    ],
+    "w_cols": [
+      "prior_dermatitis_dx",
+      "screening_mammography_prior",
+      "prior_cataract_dx"
+    ],
+    "z_cols": [
+      "language_english",
+      "insurance_private",
+      "education_college"
+    ],
+    "context_cols": [
+      "sex",
+      "race_white",
+      "ckd",
+      "liver_disease",
+      "fungal_infection_dx",
+      "alcohol_use_disorder",
+      "visit_inpatient",
+      "visit_emergency",
+      "anticholinergic_concurrent",
+      "opioid_concurrent",
+      "benzodiazepine_concurrent",
+      "dementia",
+      "depression_dx",
+      "gerd_dx",
+      "cyp2d6_inhibitor_concurrent",
+      "age>=65",
+      "age>=75",
+      "substrate_amitriptyline"
+    ],
+    "gene_levels": [
+      [
+        "PM",
+        "cyp2c19_activity:[0,0.25]"
+      ],
+      [
+        "IM",
+        "cyp2c19_activity:[0.26,0.75]"
+      ],
+      [
+        "NM",
+        "cyp2c19_activity:[0.76,1.25]"
+      ],
+      [
+        "RM_UM",
+        "cyp2c19_activity>=1.5"
+      ],
+      [
+        "NM_IM",
+        "cyp2c19_lof"
+      ]
+    ],
+    "nc_population_level": "PM",
+    "pgx_columns_required": [
+      "cyp2c19_activity",
+      "cyp2c19_lof"
+    ],
+    "aou_survey_dependencies": [
+      "education_college",
+      "insurance_private",
+      "language_english"
+    ],
+    "n_boot": 1000,
+    "resample_scheme": "dirichlet",
+    "subgroup_estimands": [
+      "CATE"
+    ],
+    "report_did": false
+  },
+  {
+    "track": "diaz_c19i_sed",
+    "builder_key": "c3v2",
+    "label": "diazepam + CYP2C19 inhibitor -> oversedation/falls (CYP2C19)",
+    "gene": "cyp2c19",
+    "at_risk_col": "cyp2c19_lof",
+    "ade_family": "sedation_falls",
+    "ade_regex": "(^|[^a-z])fall([^a-z]|$)|falls|falling|fracture|syncope|sedation|altered mental|delirium|somnolence|respiratory depress|stupor",
+    "substrate": [
+      "diazepam"
+    ],
+    "perpetrators": [
+      "fluconazole",
+      "fluoxetine",
+      "fluvoxamine",
+      "ticlopidine",
+      "cenobamate",
+      "felbamate",
+      "voriconazole",
+      "omeprazole",
+      "pirtobrutinib"
+    ],
+    "perpetrator_washout_days": {
+      "fluconazole": 6,
+      "fluoxetine": 45,
+      "fluvoxamine": 4,
+      "ticlopidine": 25,
+      "cenobamate": null,
+      "felbamate": 5,
+      "voriconazole": 2,
+      "omeprazole": 1,
+      "pirtobrutinib": null
+    },
+    "substrate_washout_days": {
+      "diazepam": 21
+    },
+    "horizon_days": 60,
+    "h_cap_days": 90,
+    "new_user_lookback_days": 180,
+    "x_cols": [
+      "age",
+      "sex",
+      "race_white",
+      "ckd",
+      "liver_disease",
+      "fungal_infection_dx",
+      "alcohol_use_disorder",
+      "visit_inpatient",
+      "visit_emergency",
+      "prior_med_count_log",
+      "prior_visit_count_log",
+      "cyp2c19_activity",
+      "other_benzodiazepine_concurrent",
+      "opioid_concurrent",
+      "z_hypnotic_concurrent",
+      "dementia",
+      "gerd_dx",
+      "depression_dx",
+      "alt_baseline_log",
+      "albumin_baseline",
+      "alt_baseline_log_measured",
+      "albumin_baseline_measured"
+    ],
+    "w_cols": [
+      "screening_mammography_prior",
+      "prior_dermatitis_dx",
+      "dental_visit_prior"
+    ],
+    "z_cols": [
+      "index_year_centered",
+      "index_fill_ge90d",
+      "language_english"
+    ],
+    "context_cols": [
+      "sex",
+      "race_white",
+      "ckd",
+      "liver_disease",
+      "fungal_infection_dx",
+      "alcohol_use_disorder",
+      "visit_inpatient",
+      "visit_emergency",
+      "other_benzodiazepine_concurrent",
+      "opioid_concurrent",
+      "z_hypnotic_concurrent",
+      "dementia",
+      "gerd_dx",
+      "depression_dx",
+      "age>=65",
+      "age>=75"
+    ],
+    "gene_levels": [
+      [
+        "PM",
+        "cyp2c19_activity:[0,0.25]"
+      ],
+      [
+        "IM",
+        "cyp2c19_activity:[0.26,0.75]"
+      ],
+      [
+        "NM",
+        "cyp2c19_activity:[0.76,1.25]"
+      ],
+      [
+        "RM_UM",
+        "cyp2c19_activity>=1.5"
+      ],
+      [
+        "NM_IM",
+        "cyp2c19_lof"
+      ]
+    ],
+    "nc_population_level": "PM",
+    "pgx_columns_required": [
+      "cyp2c19_activity",
+      "cyp2c19_lof"
+    ],
+    "aou_survey_dependencies": [
+      "language_english"
+    ],
+    "n_boot": 1000,
+    "resample_scheme": "dirichlet",
+    "subgroup_estimands": [
+      "CATE"
+    ],
+    "report_did": false
+  },
+  {
+    "track": "ssri_c19i_qt",
+    "builder_key": "n6",
+    "label": "citalopram/escitalopram + CYP2C19 inhibitor -> QT prolongation/torsade (CYP2C19)",
+    "gene": "cyp2c19",
+    "at_risk_col": "cyp2c19_lof",
+    "ade_family": "qt_cardiac",
+    "ade_regex": "qt prolong|prolonged qt|long qt|torsade|ventricular (tachycard|fibrill|arrhythmi)|cardiac arrest|syncope",
+    "substrate": [
+      "citalopram",
+      "escitalopram"
+    ],
+    "perpetrators": [
+      "fluconazole",
+      "fluoxetine",
+      "fluvoxamine",
+      "ticlopidine",
+      "cenobamate",
+      "felbamate",
+      "voriconazole",
+      "omeprazole",
+      "pirtobrutinib"
+    ],
+    "perpetrator_washout_days": {
+      "fluconazole": 6,
+      "fluoxetine": 45,
+      "fluvoxamine": 4,
+      "ticlopidine": 25,
+      "cenobamate": null,
+      "felbamate": 5,
+      "voriconazole": 2,
+      "omeprazole": 1,
+      "pirtobrutinib": null
+    },
+    "substrate_washout_days": {
+      "citalopram": 7,
+      "escitalopram": 7
+    },
+    "horizon_days": 60,
+    "h_cap_days": 90,
+    "new_user_lookback_days": 180,
+    "x_cols": [
+      "age",
+      "sex",
+      "race_white",
+      "ckd",
+      "liver_disease",
+      "fungal_infection_dx",
+      "alcohol_use_disorder",
+      "visit_inpatient",
+      "visit_emergency",
+      "prior_med_count_log",
+      "prior_visit_count_log",
+      "cyp2c19_activity",
+      "cardiac_comorbidity",
+      "electrolyte_disturbance",
+      "diuretic_concurrent",
+      "qt_drug_concurrent",
+      "gerd_dx",
+      "potassium_baseline",
+      "calcium_baseline",
+      "magnesium_baseline",
+      "potassium_baseline_measured",
+      "calcium_baseline_measured",
+      "magnesium_baseline_measured"
+    ],
+    "w_cols": [
+      "prior_dermatitis_dx",
+      "screening_colonoscopy_prior",
+      "screening_mammography_prior"
+    ],
+    "z_cols": [
+      "index_year_centered",
+      "language_english",
+      "insurance_private"
+    ],
+    "context_cols": [
+      "sex",
+      "race_white",
+      "ckd",
+      "liver_disease",
+      "fungal_infection_dx",
+      "alcohol_use_disorder",
+      "visit_inpatient",
+      "visit_emergency",
+      "cardiac_comorbidity",
+      "electrolyte_disturbance",
+      "diuretic_concurrent",
+      "qt_drug_concurrent",
+      "gerd_dx",
+      "age>=65",
+      "age>=75",
+      "substrate_citalopram"
+    ],
+    "gene_levels": [
+      [
+        "PM",
+        "cyp2c19_activity:[0,0.25]"
+      ],
+      [
+        "IM",
+        "cyp2c19_activity:[0.26,0.75]"
+      ],
+      [
+        "NM",
+        "cyp2c19_activity:[0.76,1.25]"
+      ],
+      [
+        "RM_UM",
+        "cyp2c19_activity>=1.5"
+      ],
+      [
+        "NM_IM",
+        "cyp2c19_lof"
+      ]
+    ],
+    "nc_population_level": "PM",
+    "pgx_columns_required": [
+      "cyp2c19_activity",
+      "cyp2c19_lof"
+    ],
+    "aou_survey_dependencies": [
+      "insurance_private",
+      "language_english"
+    ],
+    "n_boot": 1000,
+    "resample_scheme": "dirichlet",
+    "subgroup_estimands": [
+      "CATE"
+    ],
+    "report_did": false
+  },
+  {
+    "track": "ppi_c19i_hypomg",
+    "builder_key": "ppi_c19i_hypomg",
+    "label": "PPI + CYP2C19 inhibitor -> hypomagnesemia (CYP2C19)",
+    "gene": "cyp2c19",
+    "at_risk_col": "cyp2c19_functional",
+    "ade_family": "electrolyte",
+    "ade_regex": "hypomagnes(a?)em|magnesium deficiency",
+    "substrate": [
+      "omeprazole",
+      "esomeprazole",
+      "lansoprazole",
+      "pantoprazole"
+    ],
+    "perpetrators": [
+      "fluconazole",
+      "fluoxetine",
+      "fluvoxamine",
+      "ticlopidine",
+      "cenobamate",
+      "felbamate",
+      "voriconazole",
+      "pirtobrutinib"
+    ],
+    "perpetrator_washout_days": {
+      "fluconazole": 6,
+      "fluoxetine": 45,
+      "fluvoxamine": 4,
+      "ticlopidine": 25,
+      "cenobamate": null,
+      "felbamate": 5,
+      "voriconazole": 2,
+      "pirtobrutinib": null
+    },
+    "substrate_washout_days": {
+      "omeprazole": 1,
+      "esomeprazole": 1,
+      "lansoprazole": 1,
+      "pantoprazole": 1
+    },
+    "horizon_days": 90,
+    "h_cap_days": 135,
+    "new_user_lookback_days": 180,
+    "x_cols": [
+      "age",
+      "sex",
+      "race_white",
+      "ckd",
+      "liver_disease",
+      "fungal_infection_dx",
+      "alcohol_use_disorder",
+      "visit_inpatient",
+      "visit_emergency",
+      "prior_med_count_log",
+      "prior_visit_count_log",
+      "cyp2c19_activity",
+      "diabetes",
+      "diarrhea_ibd_shortbowel",
+      "loop_diuretic_concurrent",
+      "thiazide_concurrent",
+      "h2_concurrent",
+      "magnesium_baseline",
+      "potassium_baseline",
+      "egfr_baseline",
+      "magnesium_baseline_measured",
+      "potassium_baseline_measured",
+      "egfr_baseline_measured"
+    ],
+    "w_cols": [
+      "prior_cataract_dx",
+      "dental_visit_prior",
+      "screening_mammography_prior"
+    ],
+    "z_cols": [
+      "obs_years_before_index_log",
+      "language_english",
+      "index_year_centered"
+    ],
+    "context_cols": [
+      "sex",
+      "race_white",
+      "ckd",
+      "liver_disease",
+      "fungal_infection_dx",
+      "alcohol_use_disorder",
+      "visit_inpatient",
+      "visit_emergency",
+      "diabetes",
+      "diarrhea_ibd_shortbowel",
+      "loop_diuretic_concurrent",
+      "thiazide_concurrent",
+      "h2_concurrent",
+      "age>=65",
+      "age>=75",
+      "substrate_omeprazole"
+    ],
+    "gene_levels": [
+      [
+        "PM",
+        "cyp2c19_activity:[0,0.25]"
+      ],
+      [
+        "IM",
+        "cyp2c19_activity:[0.26,0.75]"
+      ],
+      [
+        "NM",
+        "cyp2c19_activity:[0.76,1.25]"
+      ],
+      [
+        "RM_UM",
+        "cyp2c19_activity>=1.5"
+      ],
+      [
+        "NM_IM",
+        "cyp2c19_lof"
+      ]
+    ],
+    "nc_population_level": "PM",
+    "pgx_columns_required": [
+      "cyp2c19_activity",
+      "cyp2c19_lof"
+    ],
+    "aou_survey_dependencies": [
+      "language_english"
+    ],
+    "n_boot": 1000,
+    "resample_scheme": "dirichlet",
+    "subgroup_estimands": [
+      "CATE"
+    ],
+    "report_did": false
+  },
+  {
+    "track": "clop_ppi_mace",
+    "builder_key": "n9",
+    "label": "clopidogrel + PPI -> MACE (CYP2C19)",
+    "gene": "cyp2c19",
+    "at_risk_col": "cyp2c19_lof",
+    "ade_family": "mace",
+    "ade_regex": "myocardial infarct|stent thrombosis|cerebral infarct|\\bstroke\\b|acute coronary|unstable angina|in-stent",
+    "substrate": [
+      "clopidogrel"
+    ],
+    "perpetrators": [
+      "omeprazole",
+      "esomeprazole"
+    ],
+    "perpetrator_washout_days": {
+      "omeprazole": 1,
+      "esomeprazole": 1
+    },
+    "substrate_washout_days": {
+      "clopidogrel": null
+    },
+    "horizon_days": 180,
+    "h_cap_days": 365,
+    "new_user_lookback_days": 180,
+    "x_cols": [
+      "age",
+      "sex",
+      "race_white",
+      "ckd",
+      "cad",
+      "diabetes",
+      "heart_failure",
+      "atrial_fibrillation",
+      "gerd_dx",
+      "prior_peptic_ulcer",
+      "aspirin_concurrent",
+      "nsaid_concurrent",
+      "statin_concurrent",
+      "liver_disease",
+      "cyp2c19_activity"
+    ],
+    "w_cols": [
+      "prior_hearing_loss_dx",
+      "prior_cataract_dx",
+      "prior_back_pain_dx"
+    ],
+    "z_cols": [
+      "index_year_centered",
+      "insurance_medicaid",
+      "obs_years_before_index_log"
+    ],
+    "context_cols": [
+      "cad",
+      "heart_failure",
+      "atrial_fibrillation",
+      "diabetes",
+      "ckd",
+      "gerd_dx",
+      "prior_peptic_ulcer",
+      "aspirin_concurrent",
+      "nsaid_concurrent",
+      "visit_inpatient",
+      "visit_emergency",
+      "race_white",
+      "sex",
+      "age>=75",
+      "statin_concurrent",
+      "liver_disease",
+      "age>=65"
+    ],
+    "gene_levels": [
+      [
+        "PM",
+        "cyp2c19_activity:[0,0.25]"
+      ],
+      [
+        "IM",
+        "cyp2c19_activity:[0.26,0.75]"
+      ],
+      [
+        "NM",
+        "cyp2c19_activity:[0.76,1.25]"
+      ],
+      [
+        "RM_UM",
+        "cyp2c19_activity>=1.5"
+      ],
+      [
+        "NM_IM",
+        "cyp2c19_lof"
+      ]
+    ],
+    "nc_population_level": "PM",
+    "pgx_columns_required": [
+      "cyp2c19_activity",
+      "cyp2c19_lof"
+    ],
+    "aou_survey_dependencies": [
+      "insurance_medicaid"
+    ],
+    "n_boot": 250,
+    "resample_scheme": "iid",
+    "subgroup_estimands": [
+      "CATE",
+      "CATT"
+    ],
+    "report_did": false
+  }
+]

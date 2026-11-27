@@ -1,0 +1,13 @@
+# The NC-CSF engine is a separate repository, cloned here (see README)
+external/
+
+# Cohorts, run outputs and logs never belong in this repository
+aou_cohorts_v2/
+runs/
+*.csv
+*.parquet
+*.log
+
+__pycache__/
+*.pyc
+.DS_Store

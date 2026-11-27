@@ -1,0 +1,11 @@
+# Python 3.10. Versions used in development.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.6.1
+joblib==1.5.3
+lifelines==0.30.0
+statsmodels==0.14.6
+econml==0.16.0
+# All of Us extraction only (Researcher Workbench)
+google-cloud-bigquery
